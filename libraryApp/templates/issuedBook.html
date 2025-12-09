@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="container my-4">
+    <!-- ✅ CSRF token in meta -->
+    <form style="display:none;">
+      {% csrf_token %}
+    </form>
+
+    <div class="d-flex justify-content-between mb-3">
+      <h2>Issued Books</h2>
+      <div>
+        <button id="createIssued" class="btn btn-success me-2">+ Issue Book</button>
+        <button id="refreshIssued" class="btn btn-primary">⟳ Refresh</button>
+      </div>
+    </div>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Member</th>
+          <th>Book</th>
+          <th>Issue Date</th>
+          <th>Due Date</th>
+          <th>Return Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="issuedList"></tbody>
+    </table>
+  </div>
+
+  <script src="{% static 'js/issuedbook.js' %}"></script>
+{% endblock %}

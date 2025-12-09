@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* Background */
+.dashboard-bg {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 0;
+    background-image: url("{% static 'img/image.png' %}");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* Overlay */
+.bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 11, 11, 0.15);
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+/* Content Layer */
+.dashboard-content {
+    position: relative;
+    z-index: 5;
+}
+
+/* Hover Cards */
+.dashboard-card {
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+.dashboard-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+}
+
+/* Running Text */
+.dashboard-intro-box {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+.dashboard-intro {
+    display: inline-block;
+    padding-left: 100%;
+    animation: runText 20s linear infinite;
+    font-size: 17px;
+    font-weight: 500;
+}
+@keyframes runText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Typing Text */
+#typingText {
+    font-size: 20px;
+    font-weight: bold;
+    height: 30px;
+    color: white;
+    
+}
+</style>
+
+
+<div class="dashboard-bg">
+    <div class="bg-overlay"></div>
+
+    <div class="container dashboard-content">
+
+        <!-- Page Title -->
+        <h2 class="fw-bold mb-4 text-center text-dark text-uppercase">
+            Library Dashboard
+        </h2>
+
+        <!-- Running Text -->
+        <div class="dashboard-intro-box mb-4">
+            <p class="dashboard-intro fs-3 text-white">
+                This Library Dashboard gives you real-time insights into your library’s activities.
+                View total books, active members, issued records, and pending fines instantly.
+                Designed for simplicity and clarity, it helps librarians maintain accurate records
+                and streamline daily operations.
+            </p>
+        </div>
+
+        <!-- Typing Text -->
+        <h4 id="typingText" class="text-center text-white mb-5"></h4>
+
+        <div class="row g-4">
+
+            <!-- Total Books -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card border-0 shadow-lg text-white bg-primary p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-semibold">Total Books</h6>
+                            <h2 class="fw-bold mb-0">{{ books_count }}</h2>
+                        </div>
+                        <i class="bi bi-book-half fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Members -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card border-0 shadow-lg text-white bg-success p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-semibold">Members</h6>
+                            <h2 class="fw-bold mb-0">{{ members_count }}</h2>
+                        </div>
+                        <i class="bi bi-people-fill fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Issued Books -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card border-0 shadow-lg bg-warning text-dark p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-semibold">Issued Books</h6>
+                            <h2 class="fw-bold mb-0">{{ issued_count }}</h2>
+                        </div>
+                        <i class="bi bi-journal-arrow-up fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Fines -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card border-0 shadow-lg text-white bg-danger p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-semibold">Pending Fines</h6>
+                            <h2 class="fw-bold mb-0">{{ fine_count }}</h2>
+                        </div>
+                        <i class="bi bi-cash-coin fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- JavaScript -->
+<script>
+// Typing Effect
+const typingText = document.getElementById("typingText");
+const messages = [
+    "Welcome to the Library Dashboard!",
+    "Track books, members, and fines instantly.",
+    "Manage library operations smoothly.",
+];
+
+let msgIndex = 0;
+let charIndex = 0;
+
+function typeEffect() {
+    if (charIndex < messages[msgIndex].length) {
+        typingText.textContent += messages[msgIndex][charIndex];
+        charIndex++;
+        setTimeout(typeEffect, 30);
+    } else {
+        setTimeout(eraseEffect, 1500);
+    }
+}
+
+function eraseEffect() {
+    if (charIndex > 0) {
+        typingText.textContent = messages[msgIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(eraseEffect, 40);
+    } else {
+        msgIndex = (msgIndex + 1) % messages.length;
+        setTimeout(typeEffect, 500);
+    }
+}
+
+// Start animation
+typeEffect();
+</script>
+
+{% endblock %}

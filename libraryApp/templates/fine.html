@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="container my-4">
+    <div class="d-flex justify-content-between mb-3">
+      <h2>Fines</h2>
+      <div>
+        <button id="createFine" class="btn btn-success me-2">+ Add Fine</button>
+        <button id="refreshFine" class="btn btn-primary">⟳ Refresh</button>
+      </div>
+    </div>
+
+    <form id="csrf-form" style="display:none;">
+      {% csrf_token %}
+    </form>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Book</th>
+          <th>Member</th>
+          <th>Amount (Rs.)</th>
+          <th>Paid</th>
+          <th>Issued On</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="fineList"></tbody>
+    </table>
+  </div>
+
+  <script src="{% static 'js/fine.js' %}"></script>
+{% endblock %}
